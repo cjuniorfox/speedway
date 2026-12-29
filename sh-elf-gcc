@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/sh-elf-gcc -Wl,--build-id=none "$@"

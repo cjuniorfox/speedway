@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/m68k-linux-gnu-gcc -Wl,--build-id=none "$@"

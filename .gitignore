@@ -1,0 +1,5 @@
+*.32x
+*.zip
+*.bin
+output/*
+build/*
