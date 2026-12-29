@@ -2,8 +2,8 @@
 
 This image builds both Speedway cartridges in order:
 
-1. `speedway-32x` builds the 32X ROM from your `daytona.zip`.
-2. `speedway-genesis-svp` uses the 32X build output to build the SVP ROM.
+1. [`speedway-32x`](https://github.com/rfritch/speedway-32x) builds the 32X ROM from your `daytona.zip`.
+2. [`speedway-genesis-svp`](https://github.com/rfritch/speedway-genesis-svp) uses the 32X build output to build the SVP ROM.
 
 The container clones both repositories when the image is built, then runs `git pull --ff-only` for both each time the container starts.
 
