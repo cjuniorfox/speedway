@@ -25,12 +25,12 @@ RUN apt-get update \
 RUN git clone --depth 1 https://github.com/rfritch/speedway-32x.git "$PROJECT_DIR" \
     && mkdir -p "$PROJECT_DIR/output" /input /output
 
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+COPY entrypoint /usr/local/bin/entrypoint
 COPY m68k-elf-gcc /usr/local/bin/m68k-elf-gcc
 COPY sh-elf-gcc /usr/local/bin/sh-elf-gcc
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh \
+RUN chmod +x /usr/local/bin/entrypoint \
     /usr/local/bin/m68k-elf-gcc \
     /usr/local/bin/sh-elf-gcc
 
 WORKDIR /opt/speedway-32x
-ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/entrypoint"]
