@@ -1,5 +1,6 @@
 *.32x
 *.zip
 *.bin
+speedway_svp.md
 output/*
 build/*

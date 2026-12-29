@@ -1,11 +1,14 @@
 #!/bin/sh
 set -eu
 
-PROJECT_DIR="${PROJECT_DIR:-/opt/speedway-32x}"
+PROJECT_DIR_32X="${PROJECT_DIR_32X:-/opt/speedway-32x}"
+PROJECT_DIR_SVP="${PROJECT_DIR_SVP:-/opt/speedway-genesis-svp}"
 OUTPUT_DIR="${OUTPUT_DIR:-/output}"
 
 printf '%s\n' 'Updating the project from origin...'
-git -C "$PROJECT_DIR" pull --ff-only
+git -C "$PROJECT_DIR_32X" pull --ff-only && \
+    git -C "$PROJECT_DIR_SVP" pull --ff-only
+
 
 if [ "$#" -eq 0 ]; then
     DAYTONA_ZIP="${DAYTONA_ZIP:-/input/daytona.zip}"
@@ -24,7 +27,20 @@ else
     printf >&2 'Warning: %s is not a mount; build output will remain in the container.\n' "$OUTPUT_DIR"
 fi
 
-cd "$PROJECT_DIR"
+cd "$PROJECT_DIR_32X"
 python3 build.py "$@"
-cp "$PROJECT_DIR/output/speedway_32x.32x" "$OUTPUT_DIR/speedway_32x.32x"
+if [ ! -f "$PROJECT_DIR_32X/output/speedway_32x.32x" ]; then
+    printf >&2 '%s not found; stopping.\n' "$PROJECT_DIR_32X/output/speedway_32x.32x"
+    exit 1
+fi
+cp "$PROJECT_DIR_32X/output/speedway_32x.32x" "$OUTPUT_DIR/speedway_32x.32x"
 printf 'Copied cartridge image to %s/speedway_32x.32x\n' "$OUTPUT_DIR"
+
+cd "$PROJECT_DIR_SVP"
+python3 build.py
+if [ ! -f "$PROJECT_DIR_SVP/output/speedway_svp.md" ]; then
+    printf >&2 '%s not found; stopping.\n' "$PROJECT_DIR_SVP/output/speedway_svp.md"
+    exit 1
+fi
+cp "$PROJECT_DIR_SVP/output/speedway_svp.md" "$OUTPUT_DIR/speedway_svp.md"
+printf 'Copied cartridge image to %s/speedway_svp.md\n' "$OUTPUT_DIR"
